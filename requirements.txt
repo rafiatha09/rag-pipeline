@@ -1,0 +1,8 @@
+google-genai
+loguru
+pydantic
+pydantic-settings
+pymongo
+python-dotenv
+qdrant-client
+sentence-transformers
