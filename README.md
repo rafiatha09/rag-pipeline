@@ -195,3 +195,12 @@ Example JSON:
 - Vertex AI supports `VERTEX_AI_API_KEY` for local key-based auth; if no key is set, the code falls back to the standard project/location auth path.
 - If `VERTEX_AI_GENERATION_MODEL` is not configured, the answer command still returns retrieved grounded context and citations.
 - Qdrant is the retrieval store; MongoDB stays the source of truth.
+
+## Current Weaknesses
+
+- [ ] No reranking step after vector retrieval, so final context quality depends only on similarity search.
+- [ ] No stale-vector cleanup during reindexing, so old chunks can remain in Qdrant after source content changes.
+- [ ] Chunking is still fairly simple and not strongly specialized per source type.
+- [ ] No hybrid retrieval layer such as dense + keyword/BM25 search.
+- [ ] No evaluation pipeline for retrieval quality, citation grounding, or answer faithfulness.
+- [ ] Final answer generation still depends on Vertex AI instead of being provider-agnostic.
